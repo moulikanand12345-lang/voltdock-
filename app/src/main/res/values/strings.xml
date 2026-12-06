@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">VoltDock</string>
+    <string name="standby_channel_name">Charging Monitor</string>
+    <string name="standby_channel_desc">Detects charger connection to launch StandBy mode</string>
+    <string name="standby_launch_channel_name">Lock Screen StandBy</string>
+    <string name="standby_launch_channel_desc">Displays StandBy clock and weather on lock screen when charging</string>
+</resources>
