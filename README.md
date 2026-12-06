@@ -180,7 +180,7 @@ To download the APK from GitHub: open the **Actions** tab → select the latest 
 
 ## First-Time Device Setup
 
-1. Install `app-debug.apk` on your Android phone (Android 7.0+ / API 24+).
+1. Install `VoltDock.apk` on your Android phone (Android 7.0+ / API 24+).
 2. Open **VoltDock** and tap **Allow** for Notifications (Android 13+) so the background charging detector can run.
 3. On Android 14+, tap **Grant** on *Allow Lock-Screen Display* to enable Full-Screen Intent over the lock screen.
 4. *(Optional)* Tap **Configure** on *Android Screen Saver Mode* to also set VoltDock as your system Screen Saver.
