@@ -58,6 +58,16 @@ class StandByActivity : ComponentActivity() {
                     uiState = uiState,
                     onClockStyleChanged = viewModel::setClockStyle,
                     onWeatherStyleChanged = viewModel::setWeatherStyle,
+                    onClockFontChanged = viewModel::setClockFont,
+                    onClockTextColorChanged = viewModel::setClockTextColor,
+                    onClockBackgroundChanged = viewModel::setClockBackground,
+                    onToggleLayoutMode = viewModel::toggleLayoutModeQuickly,
+                    onToggleSleepMode = {
+                        viewModel.setSleepModeEnabled(!uiState.settings.sleepModeEnabled)
+                    },
+                    onSleepStateChanged = { asleep ->
+                        applySleepScreenState(asleep)
+                    },
                     onCycleNightMode = viewModel::cycleNightModeQuickly,
                     onRefreshWeather = viewModel::refreshWeather,
                     onOpenSettings = {
@@ -80,6 +90,7 @@ class StandByActivity : ComponentActivity() {
         if (intent.getBooleanExtra(EXTRA_LAUNCHED_BY_CHARGE, false)) {
             launchedByCharge = true
         }
+        applySleepScreenState(false)
         hideSystemBars()
     }
 
@@ -102,6 +113,20 @@ class StandByActivity : ComponentActivity() {
             )
         }
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+    }
+
+    private fun applySleepScreenState(asleep: Boolean) {
+        if (asleep) {
+            window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+            val params = window.attributes
+            params.screenBrightness = 0.005f
+            window.attributes = params
+        } else {
+            window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+            val params = window.attributes
+            params.screenBrightness = WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_NONE
+            window.attributes = params
+        }
     }
 
     private fun hideSystemBars() {

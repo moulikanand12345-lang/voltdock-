@@ -50,6 +50,49 @@ val PlayfairDisplayFamily = FontFamily(
     Font(R.font.playfair_display, FontWeight.Bold)
 )
 
+val SfProFamily = FontFamily(
+    Font(R.font.inter, FontWeight.Light),
+    Font(R.font.inter, FontWeight.Normal),
+    Font(R.font.inter, FontWeight.SemiBold),
+    Font(R.font.inter, FontWeight.Bold)
+)
+
+val SfRoundedFamily = FontFamily(
+    Font(R.font.nunito, FontWeight.Normal),
+    Font(R.font.nunito, FontWeight.SemiBold),
+    Font(R.font.nunito, FontWeight.Bold)
+)
+
+val SfMonoFamily = FontFamily(
+    Font(R.font.roboto_mono, FontWeight.Normal),
+    Font(R.font.roboto_mono, FontWeight.Medium),
+    Font(R.font.roboto_mono, FontWeight.Bold)
+)
+
+val SfSerifFamily = FontFamily(
+    Font(R.font.source_serif_4, FontWeight.Normal),
+    Font(R.font.source_serif_4, FontWeight.SemiBold),
+    Font(R.font.source_serif_4, FontWeight.Bold)
+)
+
+val SfCompactFamily = FontFamily(
+    Font(R.font.barlow_condensed, FontWeight.Medium),
+    Font(R.font.barlow_condensed, FontWeight.SemiBold),
+    Font(R.font.barlow_condensed, FontWeight.Bold)
+)
+
+val SfProSoftFamily = FontFamily(
+    Font(R.font.quicksand, FontWeight.Normal),
+    Font(R.font.quicksand, FontWeight.SemiBold),
+    Font(R.font.quicksand, FontWeight.Bold)
+)
+
+val SfProRailsFamily = FontFamily(
+    Font(R.font.tourney, FontWeight.Normal),
+    Font(R.font.tourney, FontWeight.Medium),
+    Font(R.font.tourney, FontWeight.Bold)
+)
+
 val VoltDockTypography = Typography(
     displayLarge = TextStyle(
         fontFamily = SpaceGroteskFamily,

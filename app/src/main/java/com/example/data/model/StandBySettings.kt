@@ -27,6 +27,13 @@ import com.example.ui.theme.JetBrainsMonoFamily
 import com.example.ui.theme.OrbitronFamily
 import com.example.ui.theme.OutfitFamily
 import com.example.ui.theme.PlayfairDisplayFamily
+import com.example.ui.theme.SfCompactFamily
+import com.example.ui.theme.SfMonoFamily
+import com.example.ui.theme.SfProFamily
+import com.example.ui.theme.SfProRailsFamily
+import com.example.ui.theme.SfProSoftFamily
+import com.example.ui.theme.SfRoundedFamily
+import com.example.ui.theme.SfSerifFamily
 import com.example.ui.theme.SpaceGroteskFamily
 
 enum class ClockStyle(
@@ -47,6 +54,13 @@ enum class ClockFontOption(
     val fontFamily: FontFamily?
 ) {
     STYLE_DEFAULT("Auto", null),
+    SF_PRO("SF Pro", SfProFamily),
+    SF_PRO_SOFT("SF Pro Soft", SfProSoftFamily),
+    SF_PRO_RAILS("SF Pro Rails", SfProRailsFamily),
+    SF_ROUNDED("SF Rounded", SfRoundedFamily),
+    SF_MONO("SF Mono", SfMonoFamily),
+    SF_SERIF("SF Serif", SfSerifFamily),
+    SF_COMPACT("SF Compact", SfCompactFamily),
     SPACE_GROTESK("Grotesk", SpaceGroteskFamily),
     JETBRAINS_MONO("Mono", JetBrainsMonoFamily),
     OUTFIT("Rounded", OutfitFamily),
@@ -117,10 +131,27 @@ enum class TemperatureUnit(val symbol: String) {
     FAHRENHEIT("°F")
 }
 
+enum class StandByLayoutMode(
+    val displayName: String,
+    val subtitle: String
+) {
+    FULLSCREEN_PAGES("Fullscreen Pages", "Separate full-screen page for each widget"),
+    SPLIT_DOCK("Split Dual Dock", "Clock and weather widgets side by side")
+}
+
+enum class StandByWidgetPage(val label: String) {
+    DIGITAL_CLOCK("Digital Clock"),
+    STUDIO_CLOCK("Studio Clock"),
+    WEATHER_NOW("Weather Now"),
+    WEATHER_HOURLY("Hourly Tide"),
+    WEATHER_OUTLOOK("5-Day Outlook")
+}
+
 data class StandBySettings(
     val autoLaunchOnCharge: Boolean = true,
     val autoDismissOnUnplug: Boolean = true,
     val chargingAnimationsEnabled: Boolean = true,
+    val layoutMode: StandByLayoutMode = StandByLayoutMode.FULLSCREEN_PAGES,
     val clockStyle: ClockStyle = ClockStyle.FLIP_CHRONOS,
     val clockFont: ClockFontOption = ClockFontOption.STYLE_DEFAULT,
     val clockTextColor: ClockTextColorPreset = ClockTextColorPreset.CRISP_WHITE,
@@ -132,6 +163,8 @@ data class StandBySettings(
     val use24HourClock: Boolean = false,
     val showSeconds: Boolean = true,
     val oledBurnInProtection: Boolean = true,
+    val sleepModeEnabled: Boolean = false,
+    val sleepTimeoutSeconds: Int = 900,
     val useDeviceLocation: Boolean = true,
     val savedCityName: String = "San Francisco",
     val savedRegionName: String = "California, United States",

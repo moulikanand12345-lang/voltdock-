@@ -4,6 +4,7 @@ import android.Manifest
 import android.app.NotificationManager
 import android.content.Context
 import android.content.Intent
+import android.content.pm.ActivityInfo
 import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
@@ -35,6 +36,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
         enableEdgeToEdge()
 
         setContent {
@@ -95,6 +97,7 @@ class MainActivity : ComponentActivity() {
                     },
                     onToggleAutoDismiss = viewModel::setAutoDismissOnUnplug,
                     onToggleChargingAnimations = viewModel::setChargingAnimationsEnabled,
+                    onSelectLayoutMode = viewModel::setLayoutMode,
                     onSelectClockStyle = viewModel::setClockStyle,
                     onSelectClockFont = viewModel::setClockFont,
                     onSelectClockTextColor = viewModel::setClockTextColor,
@@ -106,6 +109,8 @@ class MainActivity : ComponentActivity() {
                     onToggle24Hour = viewModel::setUse24HourClock,
                     onToggleShowSeconds = viewModel::setShowSeconds,
                     onToggleOledShift = viewModel::setOledBurnInProtection,
+                    onToggleSleepMode = viewModel::setSleepModeEnabled,
+                    onSelectSleepTimeoutSeconds = viewModel::setSleepTimeoutSeconds,
                     onRequestNotificationPermission = {
                         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
                             notificationLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)

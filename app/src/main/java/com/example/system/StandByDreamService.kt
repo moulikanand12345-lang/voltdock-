@@ -69,6 +69,16 @@ class StandByDreamService : DreamService(),
                         uiState = uiState,
                         onClockStyleChanged = viewModel::setClockStyle,
                         onWeatherStyleChanged = viewModel::setWeatherStyle,
+                        onClockFontChanged = viewModel::setClockFont,
+                        onClockTextColorChanged = viewModel::setClockTextColor,
+                        onClockBackgroundChanged = viewModel::setClockBackground,
+                        onToggleLayoutMode = viewModel::toggleLayoutModeQuickly,
+                        onToggleSleepMode = {
+                            viewModel.setSleepModeEnabled(!uiState.settings.sleepModeEnabled)
+                        },
+                        onSleepStateChanged = { asleep ->
+                            if (asleep) finish()
+                        },
                         onCycleNightMode = viewModel::cycleNightModeQuickly,
                         onRefreshWeather = viewModel::refreshWeather,
                         onOpenSettings = {

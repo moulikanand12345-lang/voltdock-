@@ -9,6 +9,7 @@ import com.example.data.model.ClockFontOption
 import com.example.data.model.ClockStyle
 import com.example.data.model.ClockTextColorPreset
 import com.example.data.model.NightModePolicy
+import com.example.data.model.StandByLayoutMode
 import com.example.data.model.StandBySettings
 import com.example.data.model.TemperatureUnit
 import com.example.data.model.WeatherWidgetStyle
@@ -210,6 +211,20 @@ class StandByViewModel(application: Application) : AndroidViewModel(application)
         viewModelScope.launch { settingsRepo.setChargingAnimationsEnabled(enabled) }
     }
 
+    fun setLayoutMode(mode: StandByLayoutMode) {
+        viewModelScope.launch { settingsRepo.setLayoutMode(mode) }
+    }
+
+    fun toggleLayoutModeQuickly() {
+        viewModelScope.launch {
+            val next = when (uiState.value.settings.layoutMode) {
+                StandByLayoutMode.FULLSCREEN_PAGES -> StandByLayoutMode.SPLIT_DOCK
+                StandByLayoutMode.SPLIT_DOCK -> StandByLayoutMode.FULLSCREEN_PAGES
+            }
+            settingsRepo.setLayoutMode(next)
+        }
+    }
+
     fun setClockStyle(style: ClockStyle) {
         viewModelScope.launch { settingsRepo.setClockStyle(style) }
     }
@@ -264,6 +279,14 @@ class StandByViewModel(application: Application) : AndroidViewModel(application)
 
     fun setOledBurnInProtection(enabled: Boolean) {
         viewModelScope.launch { settingsRepo.setOledBurnInProtection(enabled) }
+    }
+
+    fun setSleepModeEnabled(enabled: Boolean) {
+        viewModelScope.launch { settingsRepo.setSleepModeEnabled(enabled) }
+    }
+
+    fun setSleepTimeoutSeconds(seconds: Int) {
+        viewModelScope.launch { settingsRepo.setSleepTimeoutSeconds(seconds) }
     }
 
     fun refreshWeather() {

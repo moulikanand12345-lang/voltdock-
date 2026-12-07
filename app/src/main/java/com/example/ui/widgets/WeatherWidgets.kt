@@ -104,6 +104,7 @@ fun WeatherWidgetView(
             .padding(16.dp)
     ) {
         val compact = maxHeight < 210.dp || maxWidth < 260.dp
+        val fullscreen = maxWidth >= 520.dp && maxHeight >= 230.dp
 
         when (weatherState) {
             is WeatherUiState.Loading -> {
@@ -138,6 +139,7 @@ fun WeatherWidgetView(
                         chipBg = chipBg,
                         isNightTint = isNightTint,
                         compact = compact,
+                        fullscreen = fullscreen,
                         isStale = true,
                         onRefresh = onRefresh
                     )
@@ -189,6 +191,7 @@ fun WeatherWidgetView(
                     chipBg = chipBg,
                     isNightTint = isNightTint,
                     compact = compact,
+                    fullscreen = fullscreen,
                     isStale = false,
                     onRefresh = onRefresh
                 )
@@ -208,6 +211,7 @@ private fun WeatherContentByStyle(
     chipBg: Color,
     isNightTint: Boolean,
     compact: Boolean,
+    fullscreen: Boolean,
     isStale: Boolean,
     onRefresh: () -> Unit
 ) {
@@ -221,6 +225,7 @@ private fun WeatherContentByStyle(
             chipBg = chipBg,
             isNightTint = isNightTint,
             compact = compact,
+            fullscreen = fullscreen,
             isStale = isStale,
             onRefresh = onRefresh
         )
@@ -257,6 +262,7 @@ private fun AtmosphereNowWidget(
     chipBg: Color,
     isNightTint: Boolean,
     compact: Boolean,
+    fullscreen: Boolean,
     isStale: Boolean,
     onRefresh: () -> Unit
 ) {
@@ -327,8 +333,16 @@ private fun AtmosphereNowWidget(
                     text = snapshot.currentTempCelsius.formatTemp(unit),
                     fontFamily = SpaceGroteskFamily,
                     fontWeight = FontWeight.Bold,
-                    fontSize = if (compact) 40.sp else 64.sp,
-                    lineHeight = if (compact) 42.sp else 66.sp,
+                    fontSize = when {
+                        compact -> 40.sp
+                        fullscreen -> 86.sp
+                        else -> 64.sp
+                    },
+                    lineHeight = when {
+                        compact -> 42.sp
+                        fullscreen -> 88.sp
+                        else -> 66.sp
+                    },
                     letterSpacing = (-2).sp,
                     color = primaryText
                 )
@@ -336,7 +350,11 @@ private fun AtmosphereNowWidget(
                     text = snapshot.condition.label,
                     fontFamily = PlusJakartaSansFamily,
                     fontWeight = FontWeight.Medium,
-                    fontSize = if (compact) 12.sp else 16.sp,
+                    fontSize = when {
+                        compact -> 12.sp
+                        fullscreen -> 20.sp
+                        else -> 16.sp
+                    },
                     color = accent
                 )
             }
@@ -346,7 +364,13 @@ private fun AtmosphereNowWidget(
                 isDay = snapshot.isDay,
                 accentColor = accent,
                 isNightTint = isNightTint,
-                modifier = Modifier.size(if (compact) 58.dp else 94.dp)
+                modifier = Modifier.size(
+                    when {
+                        compact -> 58.dp
+                        fullscreen -> 124.dp
+                        else -> 94.dp
+                    }
+                )
             )
         }
 

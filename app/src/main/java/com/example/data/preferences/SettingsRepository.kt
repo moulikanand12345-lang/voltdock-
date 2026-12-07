@@ -6,6 +6,7 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.doublePreferencesKey
 import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import com.example.data.model.AccentPreset
@@ -14,6 +15,7 @@ import com.example.data.model.ClockFontOption
 import com.example.data.model.ClockStyle
 import com.example.data.model.ClockTextColorPreset
 import com.example.data.model.NightModePolicy
+import com.example.data.model.StandByLayoutMode
 import com.example.data.model.StandBySettings
 import com.example.data.model.TemperatureUnit
 import com.example.data.model.WeatherWidgetStyle
@@ -30,6 +32,7 @@ class SettingsRepository(private val context: Context) {
         val AUTO_LAUNCH_ON_CHARGE = booleanPreferencesKey("auto_launch_on_charge")
         val AUTO_DISMISS_ON_UNPLUG = booleanPreferencesKey("auto_dismiss_on_unplug")
         val CHARGING_ANIMATIONS_ENABLED = booleanPreferencesKey("charging_animations_enabled")
+        val LAYOUT_MODE = stringPreferencesKey("layout_mode")
         val CLOCK_STYLE = stringPreferencesKey("clock_style")
         val CLOCK_FONT = stringPreferencesKey("clock_font")
         val CLOCK_TEXT_COLOR = stringPreferencesKey("clock_text_color")
@@ -41,6 +44,9 @@ class SettingsRepository(private val context: Context) {
         val USE_24_HOUR_CLOCK = booleanPreferencesKey("use_24_hour_clock")
         val SHOW_SECONDS = booleanPreferencesKey("show_seconds")
         val OLED_BURN_IN_PROTECTION = booleanPreferencesKey("oled_burn_in_protection")
+        val SLEEP_MODE_ENABLED = booleanPreferencesKey("sleep_mode_enabled")
+        val SLEEP_TIMEOUT_MINUTES = intPreferencesKey("sleep_timeout_minutes")
+        val SLEEP_TIMEOUT_SECONDS = intPreferencesKey("sleep_timeout_seconds")
         val USE_DEVICE_LOCATION = booleanPreferencesKey("use_device_location")
         val SAVED_CITY_NAME = stringPreferencesKey("saved_city_name")
         val SAVED_REGION_NAME = stringPreferencesKey("saved_region_name")
@@ -53,6 +59,7 @@ class SettingsRepository(private val context: Context) {
             autoLaunchOnCharge = prefs[Keys.AUTO_LAUNCH_ON_CHARGE] ?: true,
             autoDismissOnUnplug = prefs[Keys.AUTO_DISMISS_ON_UNPLUG] ?: true,
             chargingAnimationsEnabled = prefs[Keys.CHARGING_ANIMATIONS_ENABLED] ?: true,
+            layoutMode = enumOrDefault(prefs[Keys.LAYOUT_MODE], StandByLayoutMode.FULLSCREEN_PAGES),
             clockStyle = enumOrDefault(prefs[Keys.CLOCK_STYLE], ClockStyle.FLIP_CHRONOS),
             clockFont = enumOrDefault(prefs[Keys.CLOCK_FONT], ClockFontOption.STYLE_DEFAULT),
             clockTextColor = enumOrDefault(prefs[Keys.CLOCK_TEXT_COLOR], ClockTextColorPreset.CRISP_WHITE),
@@ -64,6 +71,9 @@ class SettingsRepository(private val context: Context) {
             use24HourClock = prefs[Keys.USE_24_HOUR_CLOCK] ?: false,
             showSeconds = prefs[Keys.SHOW_SECONDS] ?: true,
             oledBurnInProtection = prefs[Keys.OLED_BURN_IN_PROTECTION] ?: true,
+            sleepModeEnabled = prefs[Keys.SLEEP_MODE_ENABLED] ?: false,
+            sleepTimeoutSeconds = (prefs[Keys.SLEEP_TIMEOUT_SECONDS]
+                ?: ((prefs[Keys.SLEEP_TIMEOUT_MINUTES] ?: 15) * 60)).coerceIn(5, 10800),
             useDeviceLocation = prefs[Keys.USE_DEVICE_LOCATION] ?: true,
             savedCityName = prefs[Keys.SAVED_CITY_NAME] ?: "San Francisco",
             savedRegionName = prefs[Keys.SAVED_REGION_NAME] ?: "California, United States",
@@ -82,6 +92,10 @@ class SettingsRepository(private val context: Context) {
 
     suspend fun setChargingAnimationsEnabled(enabled: Boolean) {
         context.standByDataStore.edit { it[Keys.CHARGING_ANIMATIONS_ENABLED] = enabled }
+    }
+
+    suspend fun setLayoutMode(mode: StandByLayoutMode) {
+        context.standByDataStore.edit { it[Keys.LAYOUT_MODE] = mode.name }
     }
 
     suspend fun setClockStyle(style: ClockStyle) {
@@ -126,6 +140,16 @@ class SettingsRepository(private val context: Context) {
 
     suspend fun setOledBurnInProtection(enabled: Boolean) {
         context.standByDataStore.edit { it[Keys.OLED_BURN_IN_PROTECTION] = enabled }
+    }
+
+    suspend fun setSleepModeEnabled(enabled: Boolean) {
+        context.standByDataStore.edit { it[Keys.SLEEP_MODE_ENABLED] = enabled }
+    }
+
+    suspend fun setSleepTimeoutSeconds(seconds: Int) {
+        context.standByDataStore.edit {
+            it[Keys.SLEEP_TIMEOUT_SECONDS] = seconds.coerceIn(5, 10800)
+        }
     }
 
     suspend fun setUseDeviceLocation(useDeviceLocation: Boolean) {
